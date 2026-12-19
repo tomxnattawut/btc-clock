@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
@@ -9,58 +9,112 @@
 <meta name="theme-color" content="#000000">
 <title>BTC Clock</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;height:100%;background:#000;color:#f2f2f2;overflow:hidden;
+:root{--orange:#f7931a;--up:#2ee59d;--down:#ff5a6a;--ink:#f5f5f7;--mute:#7c7f88;--line:rgba(255,255,255,.08)}
+html,body{margin:0;height:100%;background:#050507;color:var(--ink);overflow:hidden;
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
-body{font-family:'Space Grotesk',-apple-system,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;
+body{font-family:'Inter Tight',-apple-system,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;
+  background:radial-gradient(120% 90% at 0% 0%,rgba(247,147,26,.16),rgba(247,147,26,0) 55%),
+             radial-gradient(80% 70% at 100% 100%,rgba(46,229,157,.07),rgba(46,229,157,0) 60%),#050507;
   box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-#app{height:100%;box-sizing:border-box;padding:3vh 4vw 2vh;display:flex;flex-direction:column;transition:opacity .8s}
-#app.dim{opacity:.3}
-.top{display:flex;justify-content:space-between;align-items:baseline}
-#time{font-size:min(15vh,11vw);font-weight:500;line-height:1}
-#sec{font-size:.45em;color:#666;margin-left:.15em}
-#date{font-size:min(5.5vh,4vw);color:#8a8f98;text-align:right}
-.mid{flex:1;display:flex;flex-direction:column;justify-content:center}
-.pair{font-size:min(4.5vh,3.4vw);color:#f7931a;font-weight:700;letter-spacing:.04em}
-#price{font-size:min(30vh,17vw);font-weight:700;line-height:.95;letter-spacing:-.02em;transition:color .5s}
-#price.up{color:#3ddc84}#price.down{color:#ff5c5c}
-#price small{font-size:.4em;color:#666;font-weight:500;margin-right:.08em;vertical-align:.7em}
-.row{display:flex;flex-wrap:wrap;gap:.3em 1.2em;align-items:baseline;font-size:min(5.5vh,4vw);margin-top:.4em}
-#chg.up{color:#3ddc84}#chg.down{color:#ff5c5c}
-#thb{color:#c9c9c9}
-.bot{height:22vh;position:relative}
+body.bear{background:radial-gradient(120% 90% at 0% 0%,rgba(247,147,26,.16),rgba(247,147,26,0) 55%),
+             radial-gradient(80% 70% at 100% 100%,rgba(255,90,106,.08),rgba(255,90,106,0) 60%),#050507}
+#app{height:100%;box-sizing:border-box;padding:4.5vh 5vw 0;display:flex;flex-direction:column;transition:opacity 1s}
+#app.dim{opacity:.28}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* header */
+.head{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:min(1.6vh,1.1vw)}
+.logo{width:min(7.5vh,5vw);height:min(7.5vh,5vw);border-radius:50%;background:var(--orange);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 0 min(4vh,3vw) rgba(247,147,26,.45)}
+.logo svg{width:60%;height:60%}
+.name{font-size:min(4.6vh,3.3vw);font-weight:700;letter-spacing:-.01em;line-height:1}
+.pair{font-size:min(3.2vh,2.3vw);color:var(--mute);font-weight:500;margin-top:.2em;letter-spacing:.06em}
+.pill{display:flex;align-items:center;gap:.5em;font-size:min(3vh,2.2vw);font-weight:600;letter-spacing:.12em;
+  color:var(--mute);padding:.45em .9em;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.03)}
+#dot{width:.6em;height:.6em;border-radius:50%;background:var(--mute)}
+#dot.live{background:var(--up);box-shadow:0 0 .7em var(--up);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+/* main */
+.main{flex:1;display:flex;align-items:center;justify-content:space-between;gap:4vw}
+.pricebox{min-width:0}
+#price{font-size:min(27vh,15vw);font-weight:800;line-height:.9;letter-spacing:-.045em;white-space:nowrap;
+  transition:color .6s,text-shadow .6s}
+#price .cur{font-size:.42em;font-weight:500;color:var(--mute);vertical-align:.95em;margin-right:.06em;letter-spacing:0}
+#price.up{color:var(--up);text-shadow:0 0 .35em rgba(46,229,157,.35)}
+#price.down{color:var(--down);text-shadow:0 0 .35em rgba(255,90,106,.35)}
+.meta{display:flex;align-items:center;flex-wrap:wrap;gap:.5em 1em;margin-top:min(5vh,3.4vw);font-size:min(4.4vh,3.2vw)}
+#chg{font-weight:700;padding:.22em .6em;border-radius:.45em;background:rgba(255,255,255,.06);color:var(--mute)}
+#chg.up{color:var(--up);background:rgba(46,229,157,.12)}
+#chg.down{color:var(--down);background:rgba(255,90,106,.12)}
+#thb{color:#b9bcc4;font-weight:500}
+.range{margin-top:min(3.2vh,2.2vw);width:min(70vh,46vw);font-size:min(2.9vh,2.1vw);color:var(--mute);font-weight:500}
+.range .lbl{display:flex;justify-content:space-between;margin-bottom:.55em;letter-spacing:.04em}
+.range b{color:#c9ccd3;font-weight:600}
+.track{position:relative;height:min(.9vh,.65vw);border-radius:99px;background:linear-gradient(90deg,rgba(255,90,106,.55),rgba(255,255,255,.18),rgba(46,229,157,.55))}
+#knob{position:absolute;top:50%;left:50%;width:min(2.6vh,1.9vw);height:min(2.6vh,1.9vw);border-radius:50%;
+  background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 0 min(.6vh,.45vw) rgba(255,255,255,.18);transition:left .6s}
+
+/* clock */
+.clock{text-align:right;flex:none}
+#time{font-size:min(19vh,11vw);font-weight:300;line-height:.9;letter-spacing:-.04em}
+#sec{display:block;font-size:min(4vh,2.9vw);font-weight:600;color:var(--orange);letter-spacing:.2em;margin-top:.6em}
+#date{font-size:min(4.2vh,3vw);color:var(--mute);font-weight:500;margin-top:.35em}
+
+/* chart */
+.chart{position:relative;height:24vh;margin:0 -5vw}
 #spark{width:100%;height:100%;display:block}
-.hl{position:absolute;right:0;top:0;font-size:min(3.6vh,2.6vw);color:#777;text-align:right;line-height:1.3}
-#status{position:absolute;left:0;bottom:0;font-size:min(3.4vh,2.5vw);color:#666}
-#dot{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#666;margin-right:.4em}
+.tag{position:absolute;left:5vw;top:0;font-size:min(2.7vh,2vw);color:var(--mute);letter-spacing:.18em;font-weight:600}
+
 @media (orientation:portrait){
-  #app{padding:4vh 6vw}
-  .top{flex-direction:column;gap:.3em}
-  #time{font-size:16vw}#date{font-size:5vw;text-align:left}
-  .pair{font-size:4.5vw}#price{font-size:19vw}
-  .row{font-size:5vw}.hl{font-size:3.4vw}#status{font-size:3.2vw}
+  #app{padding:5vh 6vw 0}
+  .main{flex-direction:column-reverse;align-items:flex-start;justify-content:center;gap:5vh}
+  .clock{text-align:left}
+  #time{font-size:20vw}#sec{font-size:4vw}#date{font-size:4.4vw}
+  #price{font-size:19vw}.meta{font-size:4.6vw}.range{width:88vw;font-size:3.4vw}
+  .name{font-size:5vw}.pair{font-size:3.4vw}.logo{width:9vw;height:9vw}.pill{font-size:3vw}
+  .chart{height:20vh;margin:0 -6vw}.tag{left:6vw;font-size:3vw}
 }
 </style>
 </head>
 <body>
 <div id="app">
-  <div class="top">
-    <div id="time">--:--<span id="sec">--</span></div>
-    <div id="date"></div>
+  <div class="head">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24"><path fill="#fff" d="M16.9 10.4c.3-1.8-1.1-2.8-3-3.4l.6-2.5-1.5-.4-.6 2.4-1.2-.3.6-2.4-1.5-.4-.6 2.5-1-.2-2.1-.5-.4 1.6s1.1.3 1.1.3c.6.2.7.6.7.9l-.7 2.8.2.1-.2-.1-1 4c-.1.2-.3.5-.8.4 0 0-1.1-.3-1.1-.3L5.8 17l2 .5 1.1.3-.6 2.5 1.5.4.6-2.5 1.2.3-.6 2.5 1.5.4.6-2.5c2.6.5 4.5.3 5.3-2 .7-1.9 0-3-1.4-3.7 1-.2 1.8-.9 1.9-2.3zm-3.4 4.8c-.5 1.9-3.6.9-4.6.6l.8-3.3c1 .3 4.3.8 3.8 2.7zm.5-4.8c-.4 1.7-3 .8-3.9.6l.7-3c.9.2 3.6.6 3.2 2.4z"/></svg></div>
+      <div>
+        <div class="name">Bitcoin</div>
+        <div class="pair">BTC / USDT</div>
+      </div>
+    </div>
+    <div class="pill"><span id="dot"></span><span id="st">CONNECTING</span></div>
   </div>
-  <div class="mid">
-    <div class="pair">BITCOIN · BTC/USDT</div>
-    <div id="price"><small>$</small><span id="pv">------</span></div>
-    <div class="row">
-      <span id="chg">--</span>
-      <span id="thb"></span>
+
+  <div class="main">
+    <div class="pricebox">
+      <div id="price"><span class="cur">$</span><span id="pv">——</span></div>
+      <div class="meta">
+        <span id="chg">— 24H</span>
+        <span id="thb"></span>
+      </div>
+      <div class="range">
+        <div class="lbl"><span>24H LOW <b id="lo">—</b></span><span>HIGH <b id="hi">—</b></span></div>
+        <div class="track"><div id="knob"></div></div>
+      </div>
+    </div>
+    <div class="clock">
+      <div id="time">--:--</div>
+      <span id="sec">-- SEC</span>
+      <div id="date"></div>
     </div>
   </div>
-  <div class="bot">
+
+  <div class="chart">
     <canvas id="spark"></canvas>
-    <div class="hl"><div id="hi"></div><div id="lo"></div></div>
-    <div id="status"><span id="dot"></span><span id="st">กำลังเชื่อมต่อ…</span></div>
+    <div class="tag">24H</div>
   </div>
 </div>
 <script>
@@ -71,19 +125,19 @@ body{font-family:'Space Grotesk',-apple-system,Helvetica,Arial,sans-serif;font-v
 
   // ---------- settings ----------
   var SYMBOL = 'BTCUSDT';
-  var NIGHT_FROM = 23, NIGHT_TO = 6;   // auto dim hours
-  var RELOAD_HOURS = 6;                // full page reload to stay fresh
+  var NIGHT_FROM = 23, NIGHT_TO = 6;   // auto-dim hours
+  var RELOAD_HOURS = 6;                // full reload to stay fresh
 
   var last = null, lastTick = 0, src = '', closes = [], thbRate = null, dimOverride = null;
-  var ws = null, wsFails = 0, pollTimer = null;
+  var hi24 = null, lo24 = null, ws = null, wsFails = 0, pollTimer = null;
 
   // ---------- clock ----------
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function tickClock(){
     var d = new Date();
-    $('time').firstChild.nodeValue = pad(d.getHours()) + ':' + pad(d.getMinutes());
-    $('sec').textContent = pad(d.getSeconds());
-    $('date').textContent = d.toLocaleDateString('th-TH', {weekday:'long', day:'numeric', month:'short'});
+    $('time').textContent = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    $('sec').textContent = pad(d.getSeconds()) + ' SEC';
+    $('date').textContent = d.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'short'});
     var h = d.getHours();
     var night = NIGHT_FROM > NIGHT_TO ? (h >= NIGHT_FROM || h < NIGHT_TO) : (h >= NIGHT_FROM && h < NIGHT_TO);
     var dim = dimOverride === null ? night : dimOverride;
@@ -91,11 +145,8 @@ body{font-family:'Space Grotesk',-apple-system,Helvetica,Arial,sans-serif;font-v
   }
   setInterval(tickClock, 1000); tickClock();
 
-  // tap = toggle dim (manual); long idle returns to auto at next hour change
-  document.addEventListener('click', function(){
-    var cur = $('app').className === 'dim';
-    dimOverride = !cur; tickClock();
-  });
+  // tap = toggle dim; returns to auto after an hour
+  document.addEventListener('click', function(){ dimOverride = $('app').className !== 'dim'; tickClock(); });
   setInterval(function(){ dimOverride = null; }, 60 * 60 * 1000);
 
   // ---------- render ----------
@@ -104,54 +155,84 @@ body{font-family:'Space Grotesk',-apple-system,Helvetica,Arial,sans-serif;font-v
     if (last !== null && p !== last){
       el.className = p > last ? 'up' : 'down';
       clearTimeout(render._t);
-      render._t = setTimeout(function(){ el.className = ''; }, 700);
+      render._t = setTimeout(function(){ el.className = ''; }, 800);
     }
     last = p; lastTick = Date.now();
     $('pv').textContent = p >= 1000 ? nf0.format(p) : nf2.format(p);
+
     if (chgPct !== null && !isNaN(chgPct)){
-      var up = chgPct >= 0;
-      var c = $('chg');
+      var up = chgPct >= 0, c = $('chg');
       c.className = up ? 'up' : 'down';
       c.textContent = (up ? '▲ +' : '▼ ') + chgPct.toFixed(2) + '%' +
-        (chgAbs !== null ? '  (' + (up ? '+' : '') + nf0.format(chgAbs) + ')' : '') + '  24 ชม.';
+        (chgAbs !== null && !isNaN(chgAbs) ? '  ' + (up ? '+' : '−') + nf0.format(Math.abs(chgAbs)) : '') + '  24H';
+      document.body.className = up ? '' : 'bear';
     }
-    if (hi) $('hi').textContent = 'สูง ' + nf0.format(hi);
-    if (lo) $('lo').textContent = 'ต่ำ ' + nf0.format(lo);
-    if (thbRate) $('thb').textContent = '฿' + nf0.format(p * thbRate);
+    if (hi) hi24 = hi;
+    if (lo) lo24 = lo;
+    if (hi24 && lo24){
+      $('hi').textContent = nf0.format(hi24);
+      $('lo').textContent = nf0.format(lo24);
+      var pos = (p - lo24) / ((hi24 - lo24) || 1);
+      $('knob').style.left = (Math.max(0, Math.min(1, pos)) * 100) + '%';
+    }
+    if (thbRate) $('thb').textContent = '≈ ฿' + nf0.format(p * thbRate);
     if (closes.length){ closes[closes.length - 1] = p; drawSpark(); }
   }
 
-  function setStatus(color, text){
-    $('dot').style.background = color;
+  function setStatus(kind, text){
+    $('dot').className = kind === 'live' ? 'live' : '';
+    $('dot').style.background = kind === 'live' ? '' : (kind === 'warn' ? '#f7b733' : (kind === 'bad' ? '#ff5a6a' : ''));
     $('st').textContent = text;
   }
 
-  // ---------- sparkline (24h, 15m candles) ----------
+  // ---------- 24h chart (15m candles) ----------
   function drawSpark(){
     var cv = $('spark'), dpr = window.devicePixelRatio || 1;
     var w = cv.clientWidth, h = cv.clientHeight;
     if (!w || !h || closes.length < 2) return;
-    if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)){
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    }
     var ctx = cv.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     var mn = Math.min.apply(null, closes), mx = Math.max.apply(null, closes);
-    var rng = (mx - mn) || 1, padT = h * 0.12, padB = h * 0.22;
+    var rng = (mx - mn) || 1, padT = h * 0.18, padB = h * 0.08, padR = w * 0.03;
     var up = closes[closes.length - 1] >= closes[0];
-    var col = up ? '61,220,132' : '255,92,92';
-    function X(i){ return i / (closes.length - 1) * w; }
+    var col = up ? '46,229,157' : '255,90,106';
+    function X(i){ return i / (closes.length - 1) * (w - padR); }
     function Y(v){ return padT + (1 - (v - mn) / rng) * (h - padT - padB); }
-    ctx.beginPath();
-    for (var i = 0; i < closes.length; i++){ i ? ctx.lineTo(X(i), Y(closes[i])) : ctx.moveTo(X(i), Y(closes[i])); }
-    ctx.strokeStyle = 'rgb(' + col + ')'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke();
-    ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
-    var g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, 'rgba(' + col + ',.28)'); g.addColorStop(1, 'rgba(' + col + ',0)');
-    ctx.fillStyle = g; ctx.fill();
+
+    // faint gridlines
+    ctx.strokeStyle = 'rgba(255,255,255,.05)'; ctx.lineWidth = 1;
+    for (var g = 1; g <= 3; g++){ var gy = Math.round(h * g / 4) + .5; ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+
+    // smooth path
+    function path(){
+      ctx.beginPath(); ctx.moveTo(X(0), Y(closes[0]));
+      for (var i = 1; i < closes.length; i++){
+        var xm = (X(i - 1) + X(i)) / 2, ym = (Y(closes[i - 1]) + Y(closes[i])) / 2;
+        ctx.quadraticCurveTo(X(i - 1), Y(closes[i - 1]), xm, ym);
+      }
+      ctx.lineTo(X(closes.length - 1), Y(closes[closes.length - 1]));
+    }
+    // fill
+    path(); ctx.lineTo(X(closes.length - 1), h); ctx.lineTo(0, h); ctx.closePath();
+    var gr = ctx.createLinearGradient(0, padT, 0, h);
+    gr.addColorStop(0, 'rgba(' + col + ',.30)'); gr.addColorStop(1, 'rgba(' + col + ',0)');
+    ctx.fillStyle = gr; ctx.fill();
+    // line with glow
+    path();
+    ctx.shadowColor = 'rgba(' + col + ',.8)'; ctx.shadowBlur = 12;
+    ctx.strokeStyle = 'rgb(' + col + ')'; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
+    ctx.shadowBlur = 0;
+    // last point
     var lx = X(closes.length - 1), ly = Y(closes[closes.length - 1]);
-    ctx.beginPath(); ctx.arc(lx - 3, ly, 3.5, 0, Math.PI * 2); ctx.fillStyle = 'rgb(' + col + ')'; ctx.fill();
+    ctx.beginPath(); ctx.arc(lx, ly, 9, 0, Math.PI * 2); ctx.fillStyle = 'rgba(' + col + ',.25)'; ctx.fill();
+    ctx.beginPath(); ctx.arc(lx, ly, 4.5, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
   }
   window.addEventListener('resize', drawSpark);
+  window.addEventListener('orientationchange', function(){ setTimeout(drawSpark, 300); });
 
   function loadKlines(){
     fetch('https://api.binance.com/api/v3/klines?symbol=' + SYMBOL + '&interval=15m&limit=96')
@@ -170,7 +251,10 @@ body{font-family:'Space Grotesk',-apple-system,Helvetica,Arial,sans-serif;font-v
     fetch('https://api.coingecko.com/api/v3/simple/price?ids=tether&vs_currencies=thb')
       .then(function(r){ return r.json(); })
       .then(function(j){
-        if (j && j.tether && j.tether.thb){ thbRate = j.tether.thb; if (last !== null) $('thb').textContent = '฿' + nf0.format(last * thbRate); }
+        if (j && j.tether && j.tether.thb){
+          thbRate = j.tether.thb;
+          if (last !== null) $('thb').textContent = '≈ ฿' + nf0.format(last * thbRate);
+        }
       }).catch(function(){});
   }
   loadThb(); setInterval(loadThb, 10 * 60 * 1000);
@@ -179,7 +263,7 @@ body{font-family:'Space Grotesk',-apple-system,Helvetica,Arial,sans-serif;font-v
   function connectWS(){
     try { if (ws) ws.close(); } catch(e){}
     ws = new WebSocket('wss://stream.binance.com:9443/ws/' + SYMBOL.toLowerCase() + '@ticker');
-    ws.onopen = function(){ wsFails = 0; stopPoll(); src = 'ws'; setStatus('#3ddc84', 'สด · Binance'); };
+    ws.onopen = function(){ wsFails = 0; stopPoll(); src = 'ws'; setStatus('live', 'LIVE'); };
     ws.onmessage = function(ev){
       try {
         var t = JSON.parse(ev.data);
@@ -200,21 +284,20 @@ body{font-family:'Space Grotesk',-apple-system,Helvetica,Arial,sans-serif;font-v
       .then(function(r){ return r.json(); })
       .then(function(t){
         if (!t || !t.lastPrice) throw 0;
-        src = 'rest';
         render(parseFloat(t.lastPrice), parseFloat(t.priceChange), parseFloat(t.priceChangePercent), parseFloat(t.highPrice), parseFloat(t.lowPrice));
-        setStatus('#f7b733', 'สำรอง · Binance REST');
+        if (src !== 'ws'){ src = 'rest'; setStatus('warn', 'DELAYED'); }
       })
       .catch(function(){
         return fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true')
           .then(function(r){ return r.json(); })
           .then(function(j){
-            var b = j.bitcoin; src = 'cg';
+            var b = j.bitcoin;
             render(b.usd, null, b.usd_24h_change, null, null);
-            setStatus('#f7b733', 'สำรอง · CoinGecko');
+            if (src !== 'ws'){ src = 'cg'; setStatus('warn', 'DELAYED'); }
           });
       }).catch(function(){});
   }
-  function startPoll(){ if (!pollTimer){ pollOnce(); pollTimer = setInterval(pollOnce, 15000); } }
+  function startPoll(){ if (!pollTimer){ src = ''; pollOnce(); pollTimer = setInterval(pollOnce, 15000); } }
   function stopPoll(){ if (pollTimer){ clearInterval(pollTimer); pollTimer = null; } }
 
   // ---------- watchdog ----------
@@ -223,7 +306,7 @@ body{font-family:'Space Grotesk',-apple-system,Helvetica,Arial,sans-serif;font-v
     if (src === 'ws' && age > 20000 && ws){ try { ws.close(); } catch(e){} }
     if (lastTick && age > 60000){
       var d = new Date(lastTick);
-      setStatus('#ff5c5c', 'ขาดการเชื่อมต่อ · ล่าสุด ' + pad(d.getHours()) + ':' + pad(d.getMinutes()));
+      setStatus('bad', 'OFFLINE · ' + pad(d.getHours()) + ':' + pad(d.getMinutes()));
     }
   }, 5000);
 
@@ -234,7 +317,7 @@ body{font-family:'Space Grotesk',-apple-system,Helvetica,Arial,sans-serif;font-v
   setTimeout(function(){ location.reload(); }, RELOAD_HOURS * 3600 * 1000);
 
   connectWS();
-  pollOnce(); // show a price immediately while the socket connects
+  pollOnce(); // show a price right away while the socket connects
 })();
 </script>
 </body>
