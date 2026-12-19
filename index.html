@@ -11,27 +11,35 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--orange:#f7931a;--up:#2ee59d;--down:#ff5a6a;--ink:#f5f5f7;--mute:#7c7f88;--line:rgba(255,255,255,.08)}
+:root{--brand:247,147,26;--up:#2ee59d;--down:#ff5a6a;--ink:#f5f5f7;--mute:#7c7f88;--line:rgba(255,255,255,.08)}
 html,body{margin:0;height:100%;background:#050507;color:var(--ink);overflow:hidden;
-  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
-body{font-family:'Inter Tight',-apple-system,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;
-  background:radial-gradient(120% 90% at 0% 0%,rgba(247,147,26,.16),rgba(247,147,26,0) 55%),
-             radial-gradient(80% 70% at 100% 100%,rgba(46,229,157,.07),rgba(46,229,157,0) 60%),#050507;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{font-family:'Inter Tight',-apple-system,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;background:#050507;
   box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-body.bear{background:radial-gradient(120% 90% at 0% 0%,rgba(247,147,26,.16),rgba(247,147,26,0) 55%),
-             radial-gradient(80% 70% at 100% 100%,rgba(255,90,106,.08),rgba(255,90,106,0) 60%),#050507}
-#app{height:100%;box-sizing:border-box;padding:4.5vh 5vw 0;display:flex;flex-direction:column;transition:opacity 1s}
+#glow{position:fixed;inset:0;pointer-events:none;transition:opacity 1s;
+  background:radial-gradient(120% 90% at 0% 0%,rgba(var(--brand),.17),rgba(var(--brand),0) 55%),
+             radial-gradient(80% 70% at 100% 100%,rgba(46,229,157,.07),rgba(46,229,157,0) 60%)}
+body.bear #glow{background:radial-gradient(120% 90% at 0% 0%,rgba(var(--brand),.17),rgba(var(--brand),0) 55%),
+             radial-gradient(80% 70% at 100% 100%,rgba(255,90,106,.08),rgba(255,90,106,0) 60%)}
+#bar{position:fixed;left:0;top:0;height:2px;width:0;background:rgb(var(--brand));opacity:.7}
+#app{position:relative;height:100%;box-sizing:border-box;padding:4.5vh 5vw 0;display:flex;flex-direction:column;transition:opacity 1s}
 #app.dim{opacity:.28}
+.swap{transition:opacity .35s}
+.swap.out{opacity:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* header */
 .head{display:flex;justify-content:space-between;align-items:center}
 .brand{display:flex;align-items:center;gap:min(1.6vh,1.1vw)}
-.logo{width:min(7.5vh,5vw);height:min(7.5vh,5vw);border-radius:50%;background:var(--orange);
-  display:flex;align-items:center;justify-content:center;box-shadow:0 0 min(4vh,3vw) rgba(247,147,26,.45)}
-.logo{color:#fff;font-weight:800;font-size:min(5vh,3.4vw);line-height:1}
-.name{font-size:min(4.6vh,3.3vw);font-weight:700;letter-spacing:-.01em;line-height:1}
-.pair{font-size:min(3.2vh,2.3vw);color:var(--mute);font-weight:500;margin-top:.2em;letter-spacing:.06em}
+#logo{width:min(7.5vh,5vw);height:min(7.5vh,5vw);border-radius:50%;background:rgb(var(--brand));color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:min(3.6vh,2.5vw);letter-spacing:-.02em;
+  box-shadow:0 0 min(4vh,3vw) rgba(var(--brand),.45);transition:background .6s,box-shadow .6s}
+#name{font-size:min(4.6vh,3.3vw);font-weight:700;letter-spacing:-.01em;line-height:1}
+#pair{font-size:min(3.2vh,2.3vw);color:var(--mute);font-weight:500;margin-top:.2em;letter-spacing:.06em}
+.right{display:flex;align-items:center;gap:min(2vh,1.4vw)}
+#dots{display:flex;gap:.45em;font-size:min(3vh,2.2vw)}
+#dots i{width:.5em;height:.5em;border-radius:50%;background:rgba(255,255,255,.18);transition:background .4s,width .4s}
+#dots i.on{background:rgb(var(--brand));width:1.3em;border-radius:99px}
 .pill{display:flex;align-items:center;gap:.5em;font-size:min(3vh,2.2vw);font-weight:600;letter-spacing:.12em;
   color:var(--mute);padding:.45em .9em;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.03)}
 #dot{width:.6em;height:.6em;border-radius:50%;background:var(--mute)}
@@ -41,11 +49,12 @@ body.bear{background:radial-gradient(120% 90% at 0% 0%,rgba(247,147,26,.16),rgba
 /* main */
 .main{flex:1;display:flex;align-items:center;justify-content:space-between;gap:4vw}
 .pricebox{min-width:0}
-#price{font-size:min(27vh,15vw);font-weight:800;line-height:.9;letter-spacing:-.045em;white-space:nowrap;
-  transition:color .6s,text-shadow .6s}
+#price{font-size:min(27vh,15vw);font-weight:800;line-height:.9;letter-spacing:-.045em;white-space:nowrap;transition:color .6s,text-shadow .6s}
 #price .cur{font-size:.42em;font-weight:500;color:var(--mute);vertical-align:.95em;margin-right:.06em;letter-spacing:0}
+#price .dec{font-size:.45em;font-weight:600;color:var(--mute);letter-spacing:-.02em}
 #price.up{color:var(--up);text-shadow:0 0 .35em rgba(46,229,157,.35)}
 #price.down{color:var(--down);text-shadow:0 0 .35em rgba(255,90,106,.35)}
+#price.up .dec,#price.down .dec{color:inherit}
 .meta{display:flex;align-items:center;flex-wrap:wrap;gap:.5em 1em;margin-top:min(5vh,3.4vw);font-size:min(4.4vh,3.2vw)}
 #chg{font-weight:700;padding:.22em .6em;border-radius:.45em;background:rgba(255,255,255,.06);color:var(--mute)}
 #chg.up{color:var(--up);background:rgba(46,229,157,.12)}
@@ -61,7 +70,7 @@ body.bear{background:radial-gradient(120% 90% at 0% 0%,rgba(247,147,26,.16),rgba
 /* clock */
 .clock{text-align:right;flex:none}
 #time{font-size:min(19vh,11vw);font-weight:300;line-height:.9;letter-spacing:-.04em}
-#sec{display:block;font-size:min(4vh,2.9vw);font-weight:600;color:var(--orange);letter-spacing:.2em;margin-top:.6em}
+#sec{display:block;font-size:min(4vh,2.9vw);font-weight:600;color:rgb(var(--brand));letter-spacing:.2em;margin-top:.6em;transition:color .6s}
 #date{font-size:min(4.2vh,3vw);color:var(--mute);font-weight:500;margin-top:.35em}
 
 /* chart */
@@ -74,27 +83,32 @@ body.bear{background:radial-gradient(120% 90% at 0% 0%,rgba(247,147,26,.16),rgba
   .main{flex-direction:column-reverse;align-items:flex-start;justify-content:center;gap:5vh}
   .clock{text-align:left}
   #time{font-size:20vw}#sec{font-size:4vw}#date{font-size:4.4vw}
-  #price{font-size:19vw}.meta{font-size:4.6vw}.range{width:88vw;font-size:3.4vw}
-  .name{font-size:5vw}.pair{font-size:3.4vw}.logo{width:9vw;height:9vw}.pill{font-size:3vw}
+  #price{font-size:17vw}.meta{font-size:4.6vw}.range{width:88vw;font-size:3.4vw}
+  #name{font-size:5vw}#pair{font-size:3.4vw}#logo{width:9vw;height:9vw;font-size:4.2vw}.pill,#dots{font-size:3vw}
   .chart{height:20vh;margin:0 -6vw}.tag{left:6vw;font-size:3vw}
 }
 </style>
 </head>
 <body>
+<div id="glow"></div>
+<div id="bar"></div>
 <div id="app">
   <div class="head">
-    <div class="brand">
-      <div class="logo">₿</div>
+    <div class="brand swap">
+      <div id="logo">B</div>
       <div>
-        <div class="name">Bitcoin</div>
-        <div class="pair">BTC / USDT</div>
+        <div id="name">Bitcoin</div>
+        <div id="pair">BTC / USDT</div>
       </div>
     </div>
-    <div class="pill"><span id="dot"></span><span id="st">CONNECTING</span></div>
+    <div class="right">
+      <div id="dots"></div>
+      <div class="pill"><span id="dot"></span><span id="st">CONNECTING</span></div>
+    </div>
   </div>
 
   <div class="main">
-    <div class="pricebox">
+    <div class="pricebox swap">
       <div id="price"><span class="cur">$</span><span id="pv">——</span></div>
       <div class="meta">
         <span id="chg">— 24H</span>
@@ -112,7 +126,7 @@ body.bear{background:radial-gradient(120% 90% at 0% 0%,rgba(247,147,26,.16),rgba
     </div>
   </div>
 
-  <div class="chart">
+  <div class="chart swap">
     <canvas id="spark"></canvas>
     <div class="tag">24H</div>
   </div>
@@ -121,16 +135,21 @@ body.bear{background:radial-gradient(120% 90% at 0% 0%,rgba(247,147,26,.16),rgba
 (function(){
   var $ = function(id){ return document.getElementById(id); };
   var nf0 = new Intl.NumberFormat('en-US', {maximumFractionDigits:0});
-  var nf2 = new Intl.NumberFormat('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
 
   // ---------- settings ----------
-  var SYMBOL = 'BTCUSDT';
-  var WS_HOSTS = ['wss://data-stream.binance.vision', 'wss://stream.binance.com:443', 'wss://stream.binance.com:9443'];
+  var ASSETS = [
+    {sym:'BTCUSDT',  name:'Bitcoin', pair:'BTC / USDT',          logo:'B',  brand:'247,147,26', dec:0, thbUnit:''},
+    {sym:'PAXGUSDT', name:'Gold',    pair:'PAXG · XAU / USD',    logo:'Au', brand:'214,170,62', dec:2, thbUnit:' / oz'}
+  ];
+  var ROTATE_SEC = 30;                 // seconds per asset
   var NIGHT_FROM = 23, NIGHT_TO = 6;   // auto-dim hours
   var RELOAD_HOURS = 6;                // full reload to stay fresh
+  var WS_HOSTS = ['wss://data-stream.binance.vision', 'wss://stream.binance.com:443', 'wss://stream.binance.com:9443'];
 
-  var last = null, lastTick = 0, src = '', closes = [], thbRate = null, dimOverride = null;
-  var hi24 = null, lo24 = null, ws = null, wsFails = 0, pollTimer = null;
+  var bySym = {};
+  ASSETS.forEach(function(a){ a.last = null; a.chgAbs = null; a.chgPct = null; a.hi = null; a.lo = null; a.closes = []; bySym[a.sym] = a; });
+  var cur = 0, lastTick = 0, src = '', thbRate = null, dimOverride = null;
+  var ws = null, wsFails = 0, pollTimer = null, rotTimer = null;
 
   // ---------- clock ----------
   function pad(n){ return (n < 10 ? '0' : '') + n; }
@@ -145,39 +164,98 @@ body.bear{background:radial-gradient(120% 90% at 0% 0%,rgba(247,147,26,.16),rgba
     $('app').className = dim ? 'dim' : '';
   }
   setInterval(tickClock, 1000); tickClock();
-
-  // tap = toggle dim; returns to auto after an hour
-  document.addEventListener('click', function(){ dimOverride = $('app').className !== 'dim'; tickClock(); });
   setInterval(function(){ dimOverride = null; }, 60 * 60 * 1000);
 
-  // ---------- render ----------
-  function render(p, chgAbs, chgPct, hi, lo){
-    var el = $('price');
-    if (last !== null && p !== last){
-      el.className = p > last ? 'up' : 'down';
-      clearTimeout(render._t);
-      render._t = setTimeout(function(){ el.className = ''; }, 800);
-    }
-    last = p; lastTick = Date.now();
-    $('pv').textContent = p >= 1000 ? nf0.format(p) : nf2.format(p);
+  // ---------- touch: tap = next asset, hold = dim ----------
+  var holdT = null, held = false;
+  document.addEventListener('pointerdown', function(){
+    held = false;
+    holdT = setTimeout(function(){ held = true; dimOverride = $('app').className !== 'dim'; tickClock(); }, 600);
+  });
+  document.addEventListener('pointerup', function(){
+    clearTimeout(holdT);
+    if (!held) show(cur + 1, true);
+  });
+  document.addEventListener('pointercancel', function(){ clearTimeout(holdT); });
+  document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
 
-    if (chgPct !== null && !isNaN(chgPct)){
-      var up = chgPct >= 0, c = $('chg');
-      c.className = up ? 'up' : 'down';
-      c.textContent = (up ? '▲ +' : '▼ ') + chgPct.toFixed(2) + '%' +
-        (chgAbs !== null && !isNaN(chgAbs) ? '  ' + (up ? '+' : '−') + nf0.format(Math.abs(chgAbs)) : '') + '  24H';
-      document.body.className = up ? '' : 'bear';
+  // ---------- asset switching ----------
+  $('dots').innerHTML = ASSETS.map(function(){ return '<i></i>'; }).join('');
+  function startBar(){
+    var b = $('bar');
+    b.style.transition = 'none'; b.style.width = '0';
+    void b.offsetWidth;
+    b.style.transition = 'width ' + ROTATE_SEC + 's linear'; b.style.width = '100%';
+  }
+  function show(i, animate){
+    cur = (i + ASSETS.length) % ASSETS.length;
+    var swaps = document.querySelectorAll('.swap');
+    function apply(){
+      var a = ASSETS[cur];
+      document.documentElement.style.setProperty('--brand', a.brand);
+      $('logo').textContent = a.logo;
+      $('name').textContent = a.name;
+      $('pair').textContent = a.pair;
+      var ds = $('dots').children;
+      for (var k = 0; k < ds.length; k++) ds[k].className = k === cur ? 'on' : '';
+      $('price').className = '';
+      paint(a);
+      drawSpark();
+      for (var j = 0; j < swaps.length; j++) swaps[j].classList.remove('out');
     }
-    if (hi) hi24 = hi;
-    if (lo) lo24 = lo;
-    if (hi24 && lo24){
-      $('hi').textContent = nf0.format(hi24);
-      $('lo').textContent = nf0.format(lo24);
-      var pos = (p - lo24) / ((hi24 - lo24) || 1);
+    if (animate){
+      for (var j = 0; j < swaps.length; j++) swaps[j].classList.add('out');
+      setTimeout(apply, 350);
+    } else apply();
+    clearInterval(rotTimer);
+    rotTimer = setInterval(function(){ show(cur + 1, true); }, ROTATE_SEC * 1000);
+    startBar();
+  }
+
+  // ---------- data in ----------
+  function update(sym, p, chgAbs, chgPct, hi, lo){
+    var a = bySym[sym]; if (!a || isNaN(p)) return;
+    var prev = a.last;
+    a.last = p; lastTick = Date.now();
+    if (chgAbs !== null && !isNaN(chgAbs)) a.chgAbs = chgAbs;
+    if (chgPct !== null && !isNaN(chgPct)) a.chgPct = chgPct;
+    if (hi) a.hi = hi;
+    if (lo) a.lo = lo;
+    if (a.closes.length) a.closes[a.closes.length - 1] = p;
+    if (a === ASSETS[cur]){
+      if (prev !== null && p !== prev){
+        var el = $('price');
+        el.className = p > prev ? 'up' : 'down';
+        clearTimeout(update._t);
+        update._t = setTimeout(function(){ el.className = ''; }, 800);
+      }
+      paint(a); drawSpark();
+    }
+  }
+
+  // ---------- render active asset ----------
+  function money(v, dec){
+    if (!dec) return nf0.format(v);
+    var s = v.toFixed(dec).split('.');
+    return nf0.format(parseInt(s[0], 10)) + '<span class="dec">.' + s[1] + '</span>';
+  }
+  function paint(a){
+    $('pv').innerHTML = a.last === null ? '——' : money(a.last, a.dec);
+    var c = $('chg');
+    if (a.chgPct !== null){
+      var up = a.chgPct >= 0;
+      c.className = up ? 'up' : 'down';
+      c.textContent = (up ? '▲ +' : '▼ ') + a.chgPct.toFixed(2) + '%' +
+        (a.chgAbs !== null ? '  ' + (up ? '+' : '−') + Math.abs(a.chgAbs).toFixed(a.dec ? 1 : 0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '') + '  24H';
+      document.body.className = up ? '' : 'bear';
+    } else { c.className = ''; c.textContent = '— 24H'; }
+    $('hi').textContent = a.hi ? nf0.format(a.hi) : '—';
+    $('lo').textContent = a.lo ? nf0.format(a.lo) : '—';
+    if (a.hi && a.lo && a.last !== null){
+      var pos = (a.last - a.lo) / ((a.hi - a.lo) || 1);
       $('knob').style.left = (Math.max(0, Math.min(1, pos)) * 100) + '%';
     }
-    if (thbRate) $('thb').textContent = '≈ ฿' + nf0.format(p * thbRate);
-    if (closes.length){ closes[closes.length - 1] = p; drawSpark(); }
+    $('thb').textContent = (thbRate && a.last !== null) ? '≈ ฿' + nf0.format(a.last * thbRate) + a.thbUnit : '';
   }
 
   function setStatus(kind, text){
@@ -188,15 +266,17 @@ body.bear{background:radial-gradient(120% 90% at 0% 0%,rgba(247,147,26,.16),rgba
 
   // ---------- 24h chart (15m candles) ----------
   function drawSpark(){
+    var closes = ASSETS[cur].closes;
     var cv = $('spark'), dpr = window.devicePixelRatio || 1;
     var w = cv.clientWidth, h = cv.clientHeight;
-    if (!w || !h || closes.length < 2) return;
+    if (!w || !h) return;
     if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)){
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     }
     var ctx = cv.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
+    if (closes.length < 2) return;
     var mn = Math.min.apply(null, closes), mx = Math.max.apply(null, closes);
     var rng = (mx - mn) || 1, padT = h * 0.18, padB = h * 0.08, padR = w * 0.03;
     var up = closes[closes.length - 1] >= closes[0];
@@ -204,11 +284,9 @@ body.bear{background:radial-gradient(120% 90% at 0% 0%,rgba(247,147,26,.16),rgba
     function X(i){ return i / (closes.length - 1) * (w - padR); }
     function Y(v){ return padT + (1 - (v - mn) / rng) * (h - padT - padB); }
 
-    // faint gridlines
     ctx.strokeStyle = 'rgba(255,255,255,.05)'; ctx.lineWidth = 1;
     for (var g = 1; g <= 3; g++){ var gy = Math.round(h * g / 4) + .5; ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
 
-    // smooth path
     function path(){
       ctx.beginPath(); ctx.moveTo(X(0), Y(closes[0]));
       for (var i = 1; i < closes.length; i++){
@@ -217,17 +295,14 @@ body.bear{background:radial-gradient(120% 90% at 0% 0%,rgba(247,147,26,.16),rgba
       }
       ctx.lineTo(X(closes.length - 1), Y(closes[closes.length - 1]));
     }
-    // fill
     path(); ctx.lineTo(X(closes.length - 1), h); ctx.lineTo(0, h); ctx.closePath();
     var gr = ctx.createLinearGradient(0, padT, 0, h);
     gr.addColorStop(0, 'rgba(' + col + ',.30)'); gr.addColorStop(1, 'rgba(' + col + ',0)');
     ctx.fillStyle = gr; ctx.fill();
-    // line with glow
     path();
     ctx.shadowColor = 'rgba(' + col + ',.8)'; ctx.shadowBlur = 12;
     ctx.strokeStyle = 'rgb(' + col + ')'; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
     ctx.shadowBlur = 0;
-    // last point
     var lx = X(closes.length - 1), ly = Y(closes[closes.length - 1]);
     ctx.beginPath(); ctx.arc(lx, ly, 9, 0, Math.PI * 2); ctx.fillStyle = 'rgba(' + col + ',.25)'; ctx.fill();
     ctx.beginPath(); ctx.arc(lx, ly, 4.5, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
@@ -236,14 +311,16 @@ body.bear{background:radial-gradient(120% 90% at 0% 0%,rgba(247,147,26,.16),rgba
   window.addEventListener('orientationchange', function(){ setTimeout(drawSpark, 300); });
 
   function loadKlines(){
-    fetch('https://api.binance.com/api/v3/klines?symbol=' + SYMBOL + '&interval=15m&limit=96')
-      .then(function(r){ return r.json(); })
-      .then(function(a){
-        if (!Array.isArray(a)) return;
-        closes = a.map(function(k){ return parseFloat(k[4]); });
-        if (last !== null) closes[closes.length - 1] = last;
-        drawSpark();
-      }).catch(function(){});
+    ASSETS.forEach(function(a){
+      fetch('https://api.binance.com/api/v3/klines?symbol=' + a.sym + '&interval=15m&limit=96')
+        .then(function(r){ return r.json(); })
+        .then(function(arr){
+          if (!Array.isArray(arr)) return;
+          a.closes = arr.map(function(k){ return parseFloat(k[4]); });
+          if (a.last !== null) a.closes[a.closes.length - 1] = a.last;
+          if (a === ASSETS[cur]) drawSpark();
+        }).catch(function(){});
+    });
   }
   loadKlines(); setInterval(loadKlines, 15 * 60 * 1000);
 
@@ -251,24 +328,21 @@ body.bear{background:radial-gradient(120% 90% at 0% 0%,rgba(247,147,26,.16),rgba
   function loadThb(){
     fetch('https://api.coingecko.com/api/v3/simple/price?ids=tether&vs_currencies=thb')
       .then(function(r){ return r.json(); })
-      .then(function(j){
-        if (j && j.tether && j.tether.thb){
-          thbRate = j.tether.thb;
-          if (last !== null) $('thb').textContent = '≈ ฿' + nf0.format(last * thbRate);
-        }
-      }).catch(function(){});
+      .then(function(j){ if (j && j.tether && j.tether.thb){ thbRate = j.tether.thb; paint(ASSETS[cur]); } })
+      .catch(function(){});
   }
   loadThb(); setInterval(loadThb, 10 * 60 * 1000);
 
-  // ---------- live price: Binance WebSocket ----------
+  // ---------- live prices: Binance combined WebSocket ----------
   function connectWS(){
     try { if (ws) ws.close(); } catch(e){}
-    ws = new WebSocket(WS_HOSTS[wsFails % WS_HOSTS.length] + '/ws/' + SYMBOL.toLowerCase() + '@ticker');
+    var streams = ASSETS.map(function(a){ return a.sym.toLowerCase() + '@ticker'; }).join('/');
+    ws = new WebSocket(WS_HOSTS[wsFails % WS_HOSTS.length] + '/stream?streams=' + streams);
     ws.onopen = function(){ wsFails = 0; stopPoll(); src = 'ws'; setStatus('live', 'LIVE'); };
     ws.onmessage = function(ev){
       try {
-        var t = JSON.parse(ev.data);
-        render(parseFloat(t.c), parseFloat(t.p), parseFloat(t.P), parseFloat(t.h), parseFloat(t.l));
+        var t = JSON.parse(ev.data).data;
+        update(t.s, parseFloat(t.c), parseFloat(t.p), parseFloat(t.P), parseFloat(t.h), parseFloat(t.l));
       } catch(e){}
     };
     ws.onclose = function(){
@@ -280,20 +354,27 @@ body.bear{background:radial-gradient(120% 90% at 0% 0%,rgba(247,147,26,.16),rgba
   }
 
   // ---------- fallback: REST polling ----------
+  var CG_IDS = {BTCUSDT:'bitcoin', PAXGUSDT:'pax-gold'};
   function pollOnce(){
-    fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=' + SYMBOL)
+    var syms = encodeURIComponent(JSON.stringify(ASSETS.map(function(a){ return a.sym; })));
+    fetch('https://api.binance.com/api/v3/ticker/24hr?symbols=' + syms)
       .then(function(r){ return r.json(); })
-      .then(function(t){
-        if (!t || !t.lastPrice) throw 0;
-        render(parseFloat(t.lastPrice), parseFloat(t.priceChange), parseFloat(t.priceChangePercent), parseFloat(t.highPrice), parseFloat(t.lowPrice));
+      .then(function(list){
+        if (!Array.isArray(list) || !list.length) throw 0;
+        list.forEach(function(t){
+          update(t.symbol, parseFloat(t.lastPrice), parseFloat(t.priceChange), parseFloat(t.priceChangePercent), parseFloat(t.highPrice), parseFloat(t.lowPrice));
+        });
         if (src !== 'ws'){ src = 'rest'; setStatus('warn', 'DELAYED'); }
       })
       .catch(function(){
-        return fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true')
+        var ids = ASSETS.map(function(a){ return CG_IDS[a.sym]; }).join(',');
+        return fetch('https://api.coingecko.com/api/v3/simple/price?ids=' + ids + '&vs_currencies=usd&include_24hr_change=true')
           .then(function(r){ return r.json(); })
           .then(function(j){
-            var b = j.bitcoin;
-            render(b.usd, null, b.usd_24h_change, null, null);
+            ASSETS.forEach(function(a){
+              var b = j[CG_IDS[a.sym]];
+              if (b) update(a.sym, b.usd, null, b.usd_24h_change, null, null);
+            });
             if (src !== 'ws'){ src = 'cg'; setStatus('warn', 'DELAYED'); }
           });
       }).catch(function(){});
@@ -317,8 +398,9 @@ body.bear{background:radial-gradient(120% 90% at 0% 0%,rgba(247,147,26,.16),rgba
 
   setTimeout(function(){ location.reload(); }, RELOAD_HOURS * 3600 * 1000);
 
+  show(0, false);
   connectWS();
-  pollOnce(); // show a price right away while the socket connects
+  pollOnce(); // show prices right away while the socket connects
 })();
 </script>
 </body>
